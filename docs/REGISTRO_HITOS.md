@@ -1,5 +1,20 @@
 # Registro Histórico de Hitos y Tareas — Proyecto Remoto
 
+### [11/11/2026 14:38:07] ✅ El siguiente paso sería... Me gustaría que planteásemos un esquema de...
+
+- **ID Tarea:** `66`
+- **Prioridad:** ALTA
+- **Tipo de Hito:** `manual`
+- **Objetivo / Target:** ``
+- **Resultado Técnico:** Estrategia y esquema de conexión desde iPad y Tablets completado con éxito. Se evaluó la viabilidad de App nativa (4/5 complejidad) vs PWA (1/5 complejidad, recomendada sin costes de licencia). Se configuró soporte PWA táctil y pantalla completa en RobotOrganizador, se crearon scripts de conectividad y firewall, y se publicaron las páginas de estrategia en OneNote tanto en la sección Proyecto Remoto como en Robot de Gestión de Proyectos.
+- **Checklist de Protocolo General:**
+  - [x] Documentación en `/docs` registrada
+  - [x] Bitácora en OneNote sincronizada (01. Resumen y 02. Listado de Actividades)
+  - [x] Git Snapshot y Push a repositorio remoto procesado
+  - [x] Conformidad con Skills y Patrones de `0000_Utilidades/01_Skills`
+
+---
+
 *Orden cronológico inverso: de última completada (#3) a primera histórica (#1)*
 
 ---
