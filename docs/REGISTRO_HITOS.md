@@ -1,6 +1,19 @@
 # Registro Histórico de Hitos y Tareas — Proyecto Remoto
 
-*Orden cronológico inverso: de última completada (#2) a primera histórica (#1)*
+*Orden cronológico inverso: de última completada (#3) a primera histórica (#1)*
+
+---
+
+### Hito #3 [2026-11-11 14:35:00] ✅ Estrategia y Esquema de Conexión desde iPad y Tablets
+
+- **ID Tarea:** 66
+- **Prioridad:** MEDIA
+- **Criterio de Éxito:** Esquema de acceso para iPad/Tablet Android definido, evaluación de PWA vs App nativa, documentación técnica y publicación en OneNote.
+- **Resultado Técnico:** 
+  - Análisis técnico completo documentado en `docs/03_Estrategia_Acceso_iPad_Tablets.md` y sincronizado en OneNote en la sección *Proyecto Remoto*.
+  - Demostración de viabilidad: Solución PWA (Pantalla de inicio iPadOS en pantalla completa) evaluada como la opción óptima frente al coste y fricción de app nativa.
+  - Script de conectividad de red y comprobación `probar_conectividad_tablet.py` y script de firewall `habilitar_acceso_tablet.bat` creados y validados.
+  - Direcciones configuradas para uso en casa (`http://192.168.1.238:8002`) y fuera de casa (`http://100.84.60.82:8002` vía Tailscale).
 
 ---
 
@@ -21,4 +34,3 @@
 - **Resultado Técnico:** Análisis técnico documentado en docs/01_Analisis_Opciones_Conectividad.md.
 
 ---
-
