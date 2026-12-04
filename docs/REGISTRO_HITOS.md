@@ -1,5 +1,21 @@
 # Registro Histórico de Hitos y Tareas — Proyecto Remoto
 
+### [04/12/2026 18:46:40] ✅ Revisar qué es lo que tenemos hasta ahora
+
+- **ID Tarea:** `309`
+- **Prioridad:** MEDIA
+- **Tipo de Hito:** `manual`
+- **Objetivo / Target:** ``
+- **Resultado Técnico:** Solución implementada: Se revisó el estado real de 2026_Proyecto_Remoto y 2026_Proyecto_RobotOrganizador (donde ya existe la PWA /mobile en :8002 con --host 0.0.0.0 y manifest-mobile.json). Se creó docs/04_Estrategia_Propuesta_App_Movil.md con el inventario completo, brechas detectadas, arquitectura recomendada (PWA /mobile + Tailscale + Telegram), guía de instalación en 3 pasos y hoja de ruta; se actualizaron probar_conectividad_tablet.py (ahora valida /mobile y manifest-mobile.json y muestra las URLs /mobile), README.md, docs/00_Indice_Documentacion.md y docs/PROCESO_PROYECTO.md, y se añadió tests/test_estrategia_movil.py. Qué se debería ver y cómo debería quedar: El usuario puede consultar docs/04_Estrategia_Propuesta_App_Movil.md en Proyecto Remoto y abrir http://100.84.60.82:8002/mobile (o la IP Wi-Fi local) desde el móvil para instalar JARVIS Móvil como PWA. Validación: Ejecutados probar_conectividad_tablet.py (HTTP 200 en /, /mobile y /static/manifest-mobile.json) y pytest 2026_Proyecto_Remoto/tests/test_estrategia_movil.py (3 passed in 0.32s).
+- **Checklist de Protocolo General:**
+  - [x] Documentación en `/docs` registrada
+  - [x] Bitácora en OneNote sincronizada (01. Resumen, 02. Actividades y 03. Siguientes Pasos)
+  - [x] Arquitectura del proceso revisada y NotebookLM sincronizado
+  - [x] Git Snapshot y Push a repositorio remoto procesado
+  - [x] Conformidad con Skills y Patrones de `0000_Utilidades/01_Skills`
+
+---
+
 ### [11/11/2026 14:38:07] ✅ El siguiente paso sería... Me gustaría que planteásemos un esquema de...
 
 - **ID Tarea:** `66`

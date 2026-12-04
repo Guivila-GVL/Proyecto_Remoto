@@ -15,6 +15,7 @@ Permitir a Guillermo trabajar, supervisar proyectos, dar instrucciones a los age
 - [01. Análisis y Opciones de Conectividad](docs/01_Analisis_y_Opciones_Conectividad.md): Estudio técnico detallado de las 4 alternativas (Escritorio Remoto RDP, Tunnels Web, Terminal SSH y Bot de Telegram Bridge).
 - [02. Hoja de Ruta e Implementación Recomendada](docs/02_Hoja_de_Ruta_Implementacion.md): Pasos prácticos para desplegar la solución óptima paso a paso.
 - [03. Estrategia y Esquema de Conexión desde iPad y Tablets](docs/03_Estrategia_Acceso_iPad_Tablets.md): Análisis de viabilidad de App iPad vs PWA, URLs en Wi-Fi local y Tailscale, creación de tareas, seguimiento en tiempo real y scripts de activación.
+- [04. Estrategia y Propuesta de Aplicación Móvil](docs/04_Estrategia_Propuesta_App_Movil.md): Revisión del estado actual (PWA `/mobile` ya operativa en `:8002`), arquitectura recomendada (PWA + Tailscale + Telegram), guía de instalación y hoja de ruta evolutiva.
 
 ---
 

@@ -5,19 +5,25 @@ import sys
 
 def check_local_server():
     print("=== Comprobando Robot de Gestión de Proyectos (:8002) ===")
-    try:
-        url = "http://127.0.0.1:8002/"
-        req = urllib.request.Request(url, headers={"User-Agent": "TabletConnectivityChecker/1.0"})
-        with urllib.request.urlopen(req, timeout=3) as resp:
-            print(f"✅ Conexión Localhost OK (HTTP {resp.status})")
-    except Exception as e:
-        print(f"❌ Error conectando a 127.0.0.1:8002: {e}")
-        return False
-    return True
+    endpoints = [
+        ("Raíz /", "http://127.0.0.1:8002/"),
+        ("PWA Móvil /mobile", "http://127.0.0.1:8002/mobile"),
+        ("Manifiesto PWA", "http://127.0.0.1:8002/static/manifest-mobile.json"),
+    ]
+    all_ok = True
+    for label, url in endpoints:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "TabletConnectivityChecker/1.0"})
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                print(f"✅ {label} OK (HTTP {resp.status})")
+        except Exception as e:
+            print(f"❌ Error conectando a {url}: {e}")
+            all_ok = False
+    return all_ok
 
 def get_network_ips():
-    print("\n=== Direcciones IP disponibles para Tablet / iPad ===")
-    local_ip = "192.168.1.238"
+    print("\n=== Direcciones IP disponibles para Móvil / Tablet / iPad ===")
+    local_ip = "192.168.1.145"
     tailscale_ip = "100.84.60.82"
     
     # Intento de resolución dinámica
@@ -31,8 +37,9 @@ def get_network_ips():
     except Exception:
         pass
 
-    print(f"📍 En Casa (Wi-Fi Local):    http://{local_ip}:8002")
-    print(f"🌍 Fuera de Casa (Tailscale): http://{tailscale_ip}:8002")
+    print(f"📍 En Casa (Wi-Fi Local):    http://{local_ip}:8002/mobile")
+    print(f"🌍 Fuera de Casa (Tailscale): http://{tailscale_ip}:8002/mobile")
+    print(f"🖥️  Escritorio (opcional):    http://{tailscale_ip}:8002/")
     return local_ip, tailscale_ip
 
 if __name__ == "__main__":
