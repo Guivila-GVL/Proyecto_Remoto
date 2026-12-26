@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Remoto — PC Principal (desktop-jepf068) · 11 Proyectos</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #141b33;
+      --card-hover: #1c2647;
+      --border: #26335c;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --accent: #4f8cff;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #162244, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 24px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .badge {
+      background: rgba(34, 197, 94, 0.14); color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 7px 13px; border-radius: 999px; font-size: 0.83rem; font-weight: 600;
+    }
+    .sync-btn {
+      background: rgba(79, 140, 255, 0.16); color: #bfdbfe;
+      border: 1px solid rgba(79, 140, 255, 0.4);
+      padding: 7px 13px; border-radius: 999px; font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .sync-btn:hover { background: rgba(79, 140, 255, 0.28); border-color: var(--accent); }
+    .sync-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .section-label {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; color: inherit; text-decoration: none;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px); background: var(--card-hover); border-color: var(--accent);
+    }
+    .card-link {
+      display: flex; flex-direction: column; gap: 8px;
+      text-decoration: none; color: inherit;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .icon { font-size: 1.55rem; }
+    .port {
+      font-family: Consolas, monospace; font-size: 0.76rem; color: var(--muted);
+      background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px;
+    }
+    .port.https { color: #86efac; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.25); }
+    .port.vercel { color: #d8b4fe; background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(168, 85, 247, 0.3); }
+    .port.ondemand { color: #fcd34d; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.25); }
+    .title { font-size: 1.08rem; font-weight: 600; margin-top: 2px; }
+    .desc { font-size: 0.87rem; color: var(--muted); line-height: 1.42; }
+    .quick-links {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .pill {
+      font-size: 0.77rem; font-weight: 600; color: #c7d2fe;
+      background: rgba(79, 140, 255, 0.14); border: 1px solid rgba(79, 140, 255, 0.3);
+      padding: 4px 10px; border-radius: 999px; text-decoration: none;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .pill:hover { background: var(--accent); color: #ffffff; }
+    .pill.secondary {
+      color: #cbd5e1; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14);
+    }
+    .pill.secondary:hover { background: rgba(255,255,255,0.16); color: #ffffff; }
+
+    .sync-panel {
+      display: none; margin-top: 18px; background: rgba(20, 27, 51, 0.9);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px;
+      font-size: 0.88rem;
+    }
+    .sync-panel.visible { display: block; }
+    .sync-status { color: var(--muted); margin-bottom: 8px; }
+    .sync-list {
+      display: flex; flex-wrap: wrap; gap: 8px; list-style: none;
+    }
+    .sync-item {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 10px; font-size: 0.8rem;
+    }
+
+    .tip {
+      margin-top: 28px; background: rgba(79, 140, 255, 0.1);
+      border: 1px solid rgba(79, 140, 255, 0.3); border-radius: 12px;
+      padding: 16px 18px; font-size: 0.9rem; color: #dbe7ff; line-height: 1.5;
+    }
+    .tip strong { color: #ffffff; }
+    code { background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Panel Remoto — PC Principal</h1>
+        <div class="subtitle">Equipo: <code>desktop-jepf068</code> · Tailscale: <code>100.84.60.82</code> / <code>desktop-jepf068.tail371773.ts.net</code> · Ecosistema: <strong>11 Proyectos</strong></div>
+      </div>
+      <div class="header-actions">
+        <span class="badge">Tailscale Mesh Activo</span>
+        <button id="sync-btn" class="sync-btn" type="button" onclick="syncProjects()">↻ Sincronizar /api/projects</button>
+      </div>
+    </header>
+
+    <div id="sync-panel" class="sync-panel" aria-live="polite">
+      <div id="sync-status" class="sync-status">Listo para sincronizar con <code>http://100.84.60.82:8002/api/projects</code>.</div>
+      <ul id="sync-list" class="sync-list"></ul>
+    </div>
+
+    <div class="section-label">1. Servicios principales y Hubs (activos 24/7)</div>
+    <div class="grid">
+      <div class="card">
+        <a class="card-link" href="https://desktop-jepf068.tail371773.ts.net/" target="_blank" rel="noopener">
+          <div class="card-top"><span class="icon">🤖</span><span class="port https">HTTPS · :8002</span></div>
+          <div class="title">JARVIS · Gestión de Proyectos</div>
+          <div class="desc">Centro de mando del ecosistema, cola global de tareas, hitos y notificaciones a Telegram.</div>
+        </a>
+        <div class="quick-links">
+          <a class="pill" href="https://desktop-jepf068.tail371773.ts.net/mobile" target="_blank" rel="noopener">📱 JARVIS Móvil (/mobile)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="card-link" href="https://desktop-jepf068.tail371773.ts.net:8443/" target="_blank" rel="noopener">
+          <div class="card-top"><span class="icon">🏠</span><span class="port https">HTTPS · :8443</span></div>
+          <div class="title">Organizador Familiar</div>
+          <div class="desc">Agenda, tareas y seguimiento familiar compartido accesible de forma segura por HTTPS Tailscale.</div>
+        </a>
+        <div class="quick-links">
+          <a class="pill" href="https://desktop-jepf068.tail371773.ts.net:8443/papa" target="_blank" rel="noopener">/papa</a>
+          <a class="pill" href="https://desktop-jepf068.tail371773.ts.net:8443/mama" target="_blank" rel="noopener">/mama</a>
+          <a class="pill" href="https://desktop-jepf068.tail371773.ts.net:8443/paula" target="_blank" rel="noopener">/paula</a>
+          <a class="pill" href="https://desktop-jepf068.tail371773.ts.net:8443/guille" target="_blank" rel="noopener">/guille</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="card-link" href="http://100.84.60.82:8050" target="_blank" rel="noopener">
+          <div class="card-top"><span class="icon">⚡</span><span class="port">:8050</span></div>
+          <div class="title">Proyecto Energía (Hub)</div>
+          <div class="desc">Hub energético: precios eléctricos (ESIOS), generación, TimescaleDB y monitorización de mercado.</div>
+        </a>
+        <div class="quick-links">
+          <a class="pill secondary" href="http://100.84.60.82:3000" target="_blank" rel="noopener">📊 Grafana (:3000)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="card-link" href="http://100.84.60.82:8065" target="_blank" rel="noopener">
+          <div class="card-top"><span class="icon">⚙️</span><span class="port">:8065</span></div>
+          <div class="title">Proyecto Automatización (Hub)</div>
+          <div class="desc">Orquestación de flujos automáticos, webhooks, integraciones y tareas programadas del ecosistema.</div>
+        </a>
+        <div class="quick-links">
+          <a class="pill secondary" href="http://100.84.60.82:5678" target="_blank" rel="noopener">🔁 n8n (:5678)</a>
+        </div>
+      </div>
+
+      <a class="card" href="http://100.84.60.82:8070" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🔭</span><span class="port">:8070</span></div>
+        <div class="title">Proyecto Prospectiva</div>
+        <div class="desc">Análisis de tendencias, escenarios futuros e inteligencia estratégica automatizada.</div>
+      </a>
+    </div>
+
+    <div class="section-label">2. Producción en Vercel (sin VPN)</div>
+    <div class="grid">
+      <a class="card" href="https://human-certified.vercel.app/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🏅</span><span class="port vercel">Vercel · HTTPS</span></div>
+        <div class="title">Certificado Humano</div>
+        <div class="desc">Aplicación web en producción accesible desde cualquier dispositivo sin necesidad de VPN.</div>
+      </a>
+
+      <a class="card" href="https://crisol-atomico.vercel.app/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">⚛️</span><span class="port vercel">Vercel · HTTPS</span></div>
+        <div class="title">Proyecto Reactor (CRISOL)</div>
+        <div class="desc">Plataforma web de simulación y divulgación nuclear en producción pública sin VPN.</div>
+      </a>
+    </div>
+
+    <div class="section-label">3. Apps bajo demanda (PC Principal)</div>
+    <div class="grid">
+      <a class="card" href="http://100.84.60.82:8001" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🎬</span><span class="port ondemand">Bajo demanda · :8001</span></div>
+        <div class="title">VideoStudio AI</div>
+        <div class="desc">Estudio de generación y edición de vídeos cortos con IA (arrancado bajo demanda en PC Principal).</div>
+      </a>
+
+      <a class="card" href="http://100.84.60.82:8000" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🎙️</span><span class="port ondemand">Bajo demanda · :8000</span></div>
+        <div class="title">Comentarista X</div>
+        <div class="desc">Asistente editorial y publicación inteligente para X (arrancado bajo demanda en PC Principal).</div>
+      </a>
+
+      <a class="card" href="http://100.84.60.82:8005" target="_blank" rel="noopener">
+        <div class="card-top"><span class="icon">🧩</span><span class="port ondemand">Bajo demanda · :8005</span></div>
+        <div class="title">Gestor de Skills</div>
+        <div class="desc">Catálogo centralizado de skills, mapas de proceso y estándares reutilizables del ecosistema.</div>
+      </a>
+    </div>
+
+    <div class="section-label">4. Infraestructura de acceso y documentación</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-link">
+          <div class="card-top"><span class="icon">🌐</span><span class="port https">Activo · Panel Local</span></div>
+          <div class="title">Proyecto Remoto</div>
+          <div class="desc">Arquitectura RDP, Tailscale Mesh, PWA móvil y este panel unificado de los 11 proyectos del ecosistema.</div>
+        </div>
+        <div class="quick-links">
+          <a class="pill" href="https://github.com/Guivila-GVL/Proyecto_Remoto" target="_blank" rel="noopener">GitHub Repo</a>
+          <a class="pill secondary" href="https://www.onenote.com/" target="_blank" rel="noopener" title="Cuaderno: Proyecto Remoto">📓 OneNote</a>
+          <a class="pill secondary" href="http://100.84.60.82:8002/api/projects" target="_blank" rel="noopener">API Proyectos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>Para entrar al escritorio completo del PC principal (Antigravity, archivos o arrancar apps bajo demanda):</strong><br/>
+      Haz doble clic en el icono <strong>«PC Principal - Escritorio Remoto»</strong> (<code>Conectar_PC_Principal.rdp</code>, usuario: <code>guill</code>) o abre <code>https://desktop-jepf068.tail371773.ts.net/mobile</code> desde tu móvil o tablet.
+    </div>
+  </div>
+
+  <script>
+    async function syncProjects() {
+      const btn = document.getElementById("sync-btn");
+      const panel = document.getElementById("sync-panel");
+      const status = document.getElementById("sync-status");
+      const list = document.getElementById("sync-list");
+      const endpoint = "http://100.84.60.82:8002/api/projects";
+
+      panel.classList.add("visible");
+      btn.disabled = true;
+      status.textContent = "Consultando " + endpoint + "...";
+      list.innerHTML = "";
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        const resp = await fetch(endpoint, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        const items = Array.isArray(data) ? data : (data.projects || []);
+        status.textContent = "Sincronizado correctamente (" + items.length + " proyectos en JARVIS).";
+        items.forEach((p) => {
+          const li = document.createElement("li");
+          li.className = "sync-item";
+          li.textContent = p.name || p.title || p.id || String(p);
+          list.appendChild(li);
+        });
+      } catch (err) {
+        status.textContent = "No se pudo conectar directamente con " + endpoint + " (" + err.message + "). Asegúrate de estar conectado a Tailscale.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
