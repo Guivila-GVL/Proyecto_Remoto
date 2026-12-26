@@ -1,6 +1,6 @@
 # Estado Actual — Proyecto Remoto
 
-> Actualizado automáticamente: 04/12/2026 19:10 | Categoría: **Infraestructura & Conectividad**
+> Actualizado automáticamente: 26/12/2026 13:33 | Categoría: **Infraestructura & Conectividad**
 
 ## 1. Descripción Resumida y Alcance (Dossier Detallado y Contenido Vivo)
 
@@ -26,7 +26,7 @@ Permitir a Guillermo trabajar, supervisar proyectos, dar instrucciones a los age
 
 ### 1.2 Diagnóstico Ejecutivo: Qué Tenemos Ahora vs. Siguiente Paso
 
-- **¿Qué tenemos consolidado hoy?:** Proyecto Remoto cuenta actualmente con **4 de 4 tareas completadas (100%)**, integrando en disco 1 módulos/archivos de código, 4 etapas documentadas en el flujo de proceso, 1 suites de test (3 pruebas). La última modificación consolidada es **#309 «Revisar qué es lo que tenemos hasta ahora»** (Se revisó el estado real de 2026_Proyecto_Remoto y 2026_Proyecto_RobotOrganizador (donde ya existe la PWA /mobile en :8002 con --host 0.0.0.0 y manifest-mobile.json). Se creó docs/04_Estrategia_Propuesta_App_Movil.md con el inventario...)
+- **¿Qué tenemos consolidado hoy?:** Proyecto Remoto cuenta actualmente con **5 de 5 tareas completadas (100%)**, integrando en disco 1 módulos/archivos de código, 4 etapas documentadas en el flujo de proceso, 2 suites de test (5 pruebas). La última modificación consolidada es **#497 «Actualizar 'Panel_PC_Principal.html' para incluir TODOS los 11 proyectos del ecosistema con URLs remotas Tailscale y HTTPS»** (Se ha actualizado Panel_PC_Principal.html con los 11 proyectos del ecosistema organizados en 4 secciones (Servicios principales y Hubs 24/7, Producción en Vercel, Apps bajo demanda e Infraestructura/Proyecto Remoto), incluyendo URLs...)
 - **¿Cuál debería ser el siguiente paso inmediato?:** **Fase 4 (Operativa): Cuando Guillermo esté con el iPad en mano, abrir http://192.168.1.238:8002 en Safari y pulsar "Añadir a pantalla de inicio".** [Hoja de Ruta / Docs]. Es la única acción abierta actualmente para dejar el bloque cerrado al 100%.
 
 ### 1.3 Arquitectura, Stack y Piezas Conectadas
@@ -41,13 +41,14 @@ Permitir a Guillermo trabajar, supervisar proyectos, dar instrucciones a los age
 - `probar_conectividad_tablet.py` — Define: check_local_server, get_network_ips
 
 **APIs, endpoints y automatización:**
-- **Scripts de arranque y operación:** `activar_escritorio_remoto.bat`, `habilitar_acceso_tablet.bat`, `instalar_tailscale.bat`
+- **Scripts de arranque y operación:** `Abrir_Servicios_Remotos.bat`, `activar_escritorio_remoto.bat`, `habilitar_acceso_tablet.bat`, `instalar_tailscale.bat`
 
 **Documentación estructural y fases:**
-- **Documentos estratégicos y de arquitectura (7):** `docs/01_Analisis_y_Opciones_Conectividad.md`, `docs/02_Hoja_de_Ruta_Implementacion.md`, `docs/03_Estrategia_Acceso_iPad_Tablets.md`, `docs/04_Estrategia_Propuesta_App_Movil.md`, `docs/ARQUITECTURA_PROCESO.md`, `docs/PROCESO_PROYECTO.md`, `docs/REGISTRO_HITOS.md`
+- **Documentos estratégicos y de arquitectura (8):** `docs/01_Analisis_y_Opciones_Conectividad.md`, `docs/02_Hoja_de_Ruta_Implementacion.md`, `docs/03_Estrategia_Acceso_iPad_Tablets.md`, `docs/04_Estrategia_Propuesta_App_Movil.md`, `docs/ARQUITECTURA_PROCESO.md`, `docs/AUDITORIA_PROYECTO.md`, `docs/PROCESO_PROYECTO.md`, `docs/REGISTRO_HITOS.md`
 
 **Validación técnica y pruebas automatizadas:**
 - `tests/test_estrategia_movil.py` (3 pruebas)
+- `tests/test_panel_remoto.py` (2 pruebas)
 
 ### 1.5 Mapa Funcional Paso a Paso (`docs/PROCESO_PROYECTO.md`)
 
@@ -67,6 +68,7 @@ Permitir a Guillermo trabajar, supervisar proyectos, dar instrucciones a los age
 
 ### 1.6 Evolución Incorporada con las Últimas Modificaciones
 
+- **#497 Actualizar 'Panel_PC_Principal.html' para incluir TODOS los 11 proyectos del ecosistema con URLs remotas Tailscale y HTTPS** (2026-12-26): Se ha actualizado Panel_PC_Principal.html con los 11 proyectos del ecosistema organizados en 4 secciones (Servicios principales y Hubs 24/7, Producción en Vercel, Apps bajo demanda e Infraestructura/Proyecto Remoto), incluyendo URLs...
 - **#309 Revisar qué es lo que tenemos hasta ahora** (2026-12-04): Se revisó el estado real de 2026_Proyecto_Remoto y 2026_Proyecto_RobotOrganizador (donde ya existe la PWA /mobile en :8002 con --host 0.0.0.0 y manifest-mobile.json). Se creó docs/04_Estrategia_Propuesta_App_Movil.md con el inventario...
 - **#66 El siguiente paso sería... Me gustaría que planteásemos un esquema de...** (2026-11-11): Estrategia y esquema de conexión desde iPad y Tablets completado con éxito. Se evaluó la viabilidad de App nativa (4/5 complejidad) vs PWA (1/5 complejidad, recomendada sin costes de licencia). Se configuró soporte PWA táctil y pantalla...
 - **#61 Hoja de Ruta de Implementación en 5 Fases y Scripts de Activación** (2026-11-08): Hoja de ruta documentada en docs/02_Hoja_de_Ruta_Implementacion.md y repositorio Git inicializado.
@@ -74,22 +76,24 @@ Permitir a Guillermo trabajar, supervisar proyectos, dar instrucciones a los age
 
 ## 2. Estado Actual
 
-- **Progreso global:** 100% (4/4 tareas completadas)
+- **Progreso global:** 100% (5/5 tareas completadas)
 - **En curso / lanzadas:** 0
 - **Pendientes en backlog:** 0
 
 **Últimos hitos completados:**
+- **#497 Actualizar 'Panel_PC_Principal.html' para incluir TODOS los 11 proyectos del ecosistema con URLs remotas Tailscale y HTTPS** — Se ha actualizado Panel_PC_Principal.html con los 11 proyectos del ecosistema organizados en 4 secciones (Servicios principales y Hubs 24/7, Producción en Vercel, Apps bajo demanda e Infraestructura/Proyecto Remoto), incluyendo URLs...
 - **#309 Revisar qué es lo que tenemos hasta ahora** — Se revisó el estado real de 2026_Proyecto_Remoto y 2026_Proyecto_RobotOrganizador (donde ya existe la PWA /mobile en :8002 con --host 0.0.0.0 y manifest-mobile.json). Se creó docs/04_Estrategia_Propuesta_App_Movil.md con el inventario...
 - **#66 El siguiente paso sería... Me gustaría que planteásemos un esquema de...** — Estrategia y esquema de conexión desde iPad y Tablets completado con éxito. Se evaluó la viabilidad de App nativa (4/5 complejidad) vs PWA (1/5 complejidad, recomendada sin costes de licencia). Se configuró soporte PWA táctil y pantalla...
 - **#61 Hoja de Ruta de Implementación en 5 Fases y Scripts de Activación** — Hoja de ruta documentada en docs/02_Hoja_de_Ruta_Implementacion.md y repositorio Git inicializado.
 - **#60 Análisis de Opciones de Conectividad Remota (Tailscale, RDP y SSH)** — Análisis técnico documentado en docs/01_Analisis_Opciones_Conectividad.md.
 
 **Últimos cambios en Git:**
+- `c9ecbb9` feat(panel): actualizar Panel_PC_Principal.html con los 11 proyectos y URLs Tailscale/HTTPS (#497) (2026-12-26)
+- `e4a7ecf` docs(estado-actual): dossier detallado y vivo de estado actual del proyecto (2026-12-04)
 - `39fbc99` feat(hito): Revisar qué es lo que tenemos hasta ahora [protocolo-completado] (2026-12-04)
 - `fa641cb` feat(hito): El siguiente paso sería... Me gustaría que planteásemos un esquema de... [protocolo-completado] (2026-11-11)
 - `dcf2b22` feat(remoto): estrategia de conexion y control desde iPad y tablets (Hito #3) (2026-11-11)
 - `8b29853` docs(hitos): sincronizar REGISTRO_HITOS.md en orden inverso (#N a #1) (2026-11-10)
-- `fcc4038` Snapshot inicial: Proyecto Remoto - Infraestructura, Tailscale y RDP para Desarrollo Movil (2026-11-08)
 
 ## 3. Siguientes Propuestas de Mejora
 
@@ -98,5 +102,5 @@ Permitir a Guillermo trabajar, supervisar proyectos, dar instrucciones a los age
 ## 4. Referencias Rápidas
 
 - GitHub: https://github.com/Guivila-GVL/Proyecto_Remoto
-- OneNote: https://onedrive.live.com/redir.aspx?cid=DEB33F3AA7A42A08&page=edit&resid=DEB33F3AA7A42A08!51019&parId=DEB33F3AA7A42A08!s569a16d41dd148b3a08c8fe376287c89&wd=target%28Desarrollo%20Proyectos%2FProyecto%20Remoto.one%7C7e4bde9e-91ff-45d5-b7ae-a6a62e73309f%2F02.%20Listado%20de%20Actividades%7C972d439a-a40e-4443-a6ca-84783c1a52a9%2F%29
+- OneNote: https://onedrive.live.com/redir.aspx?cid=deb33f3aa7a42a08&page=edit&resid=DEB33F3AA7A42A08!51019&parId=DEB33F3AA7A42A08!149749&wd=target%28Desarrollo%20Proyectos%2FProyecto%20Remoto.one%7C7e4bde9e-91ff-45d5-b7ae-a6a62e73309f%2F01.%20Resumen%20del%20Proyecto%7C0efd6b9b-52ba-49c4-82de-32d4aa9f4f87%2F%29
 - NotebookLM: https://notebook.google.com/notebook/373f8b77-4bb8-4a03-9439-f650c91c62b7

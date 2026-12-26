@@ -1,5 +1,21 @@
 # Registro Histórico de Hitos y Tareas — Proyecto Remoto
 
+### [26/12/2026 13:31:30] ✅ Actualizar 'Panel_PC_Principal.html' para incluir TODOS los 11 proyectos del ecosistema con URLs remotas Tailscale y HTTPS
+
+- **ID Tarea:** `497`
+- **Prioridad:** ALTA
+- **Tipo de Hito:** `manual`
+- **Objetivo / Target:** ``
+- **Resultado Técnico:** Solución implementada: Se ha actualizado Panel_PC_Principal.html con los 11 proyectos del ecosistema organizados en 4 secciones (Servicios principales y Hubs 24/7, Producción en Vercel, Apps bajo demanda e Infraestructura/Proyecto Remoto), incluyendo URLs Tailscale/HTTPS, accesos rápidos (/mobile, /papa, /mama, /paula, /guille, Grafana :3000, n8n :5678), enlaces de Proyecto Remoto (GitHub/OneNote) y botón de sincronización con http://100.84.60.82:8002/api/projects. Se añadió tests/test_panel_remoto.py y se hizo commit + push a origin/main (c9ecbb9). Qué se debería ver y cómo debería quedar: Al abrir Panel_PC_Principal.html en el navegador se muestran las 11 tarjetas agrupadas por categoría con sus enlaces directos, accesos rápidos y el botón de sincronización en cabecera. Validación: pytest -v ejecutado sobre tests/ con 5 passed in 0.51s (incluyendo los 2 tests nuevos en test_panel_remoto.py y los 3 de test_estrategia_movil.py).
+- **Checklist de Protocolo General:**
+  - [x] Documentación en `/docs` registrada
+  - [x] Bitácora en OneNote sincronizada (01. Resumen, 02. Actividades y 03. Siguientes Pasos)
+  - [x] Arquitectura del proceso revisada y NotebookLM sincronizado
+  - [x] Git Snapshot y Push a repositorio remoto procesado
+  - [x] Conformidad con Skills y Patrones de `0000_Utilidades/01_Skills`
+
+---
+
 ### [04/12/2026 18:46:40] ✅ Revisar qué es lo que tenemos hasta ahora
 
 - **ID Tarea:** `309`
