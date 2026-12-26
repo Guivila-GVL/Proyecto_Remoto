@@ -88,12 +88,12 @@ Permitir a Guillermo trabajar, supervisar proyectos, dar instrucciones a los age
 - **#60 Análisis de Opciones de Conectividad Remota (Tailscale, RDP y SSH)** — Análisis técnico documentado en docs/01_Analisis_Opciones_Conectividad.md.
 
 **Últimos cambios en Git:**
+- `5f7bca3` feat(hito): Actualizar 'Panel_PC_Principal.html' para incluir TODOS los 11 proyectos del ecosistema con URLs remotas Tailscale y HTTPS [protocolo-completado] (2026-12-26)
 - `c9ecbb9` feat(panel): actualizar Panel_PC_Principal.html con los 11 proyectos y URLs Tailscale/HTTPS (#497) (2026-12-26)
 - `e4a7ecf` docs(estado-actual): dossier detallado y vivo de estado actual del proyecto (2026-12-04)
 - `39fbc99` feat(hito): Revisar qué es lo que tenemos hasta ahora [protocolo-completado] (2026-12-04)
 - `fa641cb` feat(hito): El siguiente paso sería... Me gustaría que planteásemos un esquema de... [protocolo-completado] (2026-11-11)
 - `dcf2b22` feat(remoto): estrategia de conexion y control desde iPad y tablets (Hito #3) (2026-11-11)
-- `8b29853` docs(hitos): sincronizar REGISTRO_HITOS.md en orden inverso (#N a #1) (2026-11-10)
 
 ## 3. Siguientes Propuestas de Mejora
 
